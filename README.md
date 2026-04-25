@@ -1,36 +1,52 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CareerCtrl
+
+CareerCtrl is a job search command center focused on the V1 workflows from the approved plan:
+
+- Application tracker with board and table views.
+- Capture inbox for pasted job, ATS, and form URLs.
+- Resume text workspace and resume-vs-job scorecard.
+- Supabase-ready auth, schema, and storage boundary.
+- Gemini-first AI adapter with local deterministic fallbacks.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000/app](http://localhost:3000/app) with your browser to use the app.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Copy `.env.example` to `.env.local` and fill in Supabase/Gemini values when wiring live services. Without those values, the app runs in local demo mode with seeded data and deterministic AI fallbacks.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Useful commands:
 
-## Learn More
+```bash
+npm test
+npm run lint
+npm run build
+```
 
-To learn more about Next.js, take a look at the following resources:
+## Supabase
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Apply `supabase/migrations/0001_careerctrl_v1.sql` to create the V1 schema with row-level security for profiles, jobs, applications, capture drafts, resumes, and analysis runs.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Documentation
 
-## Deploy on Vercel
+- [Architecture](docs/ARCHITECTURE.md)
+- [Development Guide](docs/DEVELOPMENT.md)
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Routes
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/app`: main workspace.
+- `/app/tracker`: tracker view.
+- `/app/inbox`: capture inbox view.
+- `/app/resumes`: resume workspace.
+- `/app/analysis`: resume-job scorecard.
+- `/login`: Supabase magic-link entry.
+
+## API
+
+- `POST /api/capture` with `{ "url": "..." }`.
+- `POST /api/analyze` with `{ "resumeText": "...", "jobDescription": "..." }`.
+- `POST /api/resumes/parse` with multipart `file`.
