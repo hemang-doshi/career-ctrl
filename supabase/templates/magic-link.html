@@ -1,0 +1,11 @@
+<h2>CareerCtrl sign-in</h2>
+
+<p>Follow this link to sign in:</p>
+
+<p>
+  <a href="{{ .SiteURL }}/auth/confirm?token_hash={{ .TokenHash }}&type=magiclink&next=/app">
+    Sign in to CareerCtrl
+  </a>
+</p>
+
+<p>Alternatively, enter this one-time code: {{ .Token }}</p>

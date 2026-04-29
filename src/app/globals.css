@@ -1,15 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f4ef;
-  --foreground: #20231f;
-  --surface: #f6f4ef;
-  --panel: #fbfaf6;
-  --ink: #20231f;
-  --muted: #6d7169;
-  --line: #ded8cc;
-  --accent: #2f7668;
-  --accent-warm: #b85f3b;
+  --background: #05070b;
+  --foreground: #f6f8fb;
+  --surface: #05070b;
+  --panel: #0d121c;
+  --ink: #f6f8fb;
+  --muted: #98a4b8;
+  --line: #243044;
+  --accent: #66e3ff;
+  --accent-warm: #fbbf24;
+  --cc-bg: #05070b;
+  --cc-rail: #090d14;
+  --cc-panel: #0d121c;
+  --cc-elevated: #121a27;
+  --cc-line: #243044;
+  --cc-text: #f6f8fb;
+  --cc-muted: #98a4b8;
+  --cc-subtle: #6f7d94;
+  --cc-focus: #7dd3fc;
+  --cc-action: #66e3ff;
+  --cc-action-strong: #8deaff;
+  --cc-action-bg: rgb(102 227 255 / 0.1);
+  --cc-action-border: rgb(102 227 255 / 0.34);
+  --cc-success: #3fe08f;
+  --cc-success-bg: rgb(63 224 143 / 0.1);
+  --cc-success-border: rgb(63 224 143 / 0.34);
+  --cc-warning: #fbbf24;
+  --cc-warning-bg: rgb(251 191 36 / 0.11);
+  --cc-warning-border: rgb(251 191 36 / 0.34);
+  --cc-danger: #fb7185;
+  --cc-danger-bg: rgb(251 113 133 / 0.1);
+  --cc-danger-border: rgb(251 113 133 / 0.34);
+  --cc-info: #a78bfa;
+  --cc-info-bg: rgb(167 139 250 / 0.1);
+  --cc-info-border: rgb(167 139 250 / 0.34);
 }
 
 @theme inline {
@@ -35,4 +60,25 @@ textarea {
 button:disabled {
   cursor: not-allowed;
   opacity: 0.65;
+}
+
+a,
+button,
+select,
+input,
+textarea {
+  border-radius: 0.375rem;
+}
+
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--cc-focus);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: rgb(102 227 255 / 0.28);
 }

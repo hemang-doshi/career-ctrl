@@ -14,7 +14,8 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: "CareerCtrl",
-  description: "Job search command center with tracker, capture inbox, and resume analysis.",
+  description:
+    "Authenticated job search command center for opportunities, applications, and LaTeX resume versions.",
 };
 
 export default function RootLayout({

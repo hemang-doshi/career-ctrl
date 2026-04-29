@@ -7,7 +7,14 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run"
+    "test": "vitest run --exclude \"tests/**\"",
+    "test:e2e": "playwright test",
+    "test:all": "npm run test && npm run lint && npm run build && npm run test:e2e",
+    "mcp:code-review-graph": "code-review-graph serve",
+    "mcp:playwright": "npx -y @playwright/mcp@latest",
+    "ingestion:provision": "node tools/careerctrl-worker.mjs provision",
+    "ingestion:schedule": "node tools/careerctrl-worker.mjs schedule",
+    "ingestion:worker": "node tools/careerctrl-worker.mjs worker"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",
@@ -22,6 +29,7 @@
     "zod": "^4.3.6"
   },
   "devDependencies": {
+    "@playwright/test": "^1.59.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
     "@types/react": "^19",

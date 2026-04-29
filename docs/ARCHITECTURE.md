@@ -1,15 +1,17 @@
 # CareerCtrl Architecture
 
-CareerCtrl V1 is a Next.js app for tracking job applications, capturing job URLs into reviewable drafts, and comparing resume text against job descriptions.
+CareerCtrl is a Next.js app for discovering opportunities, preparing application packets, tracking manual external submissions, and comparing resume text against job descriptions.
 
 ## Runtime Shape
 
-- `src/app/app/career-dashboard.tsx` owns the current client-side workspace experience.
-- `src/lib/career-data.ts` contains the V1 domain types, seeded demo data, URL capture heuristics, application status movement, and deterministic resume-job analysis fallback.
+- `src/app/app/page.tsx` hosts the authenticated Command Center workspace.
+- `src/features/career/**` owns opportunity, apply queue, resume lab, job detail, and corpus health UI modules.
+- `src/server/career/**` owns the service, repository, ingestion, and compile-worker boundaries.
+- `src/lib/career-data.ts` contains legacy V1 helpers and deterministic resume-job analysis fallback used outside the production Command Center data path.
 - `src/lib/ai-adapter.ts` keeps provider-specific AI behavior behind a small internal boundary.
 - `src/lib/supabase.ts` creates the browser Supabase client only when public Supabase env vars are configured.
-- `src/app/api/*` exposes server routes for capture, analysis, and resume parsing.
-- `supabase/migrations/0001_careerctrl_v1.sql` defines the SaaS-ready database schema and row-level security policies.
+- `src/app/api/*` exposes authenticated workspace routes, ingestion worker routes, capture, analysis, and resume parsing.
+- `supabase/migrations/*.sql` defines the database schema and row-level security policies.
 
 ## Data Model
 
@@ -21,7 +23,7 @@ The schema separates job metadata from user application state.
 - `resumes` stores uploaded resume metadata, extracted text, and parsed JSON.
 - `analysis_runs` stores scorecards and provider metadata.
 
-This split keeps V1 simple while preserving clean joins for later analytics.
+The Command Center adds a global opportunity corpus plus user-scoped overlays so CareerCtrl can scale source ingestion while keeping applications, resume versions, compile artifacts, and submission state user-owned.
 
 ## Capture Flow
 
@@ -45,14 +47,11 @@ The scorecard includes match score, matched keywords, missing keywords, evidence
 
 ## Auth And Persistence
 
-The UI works in local demo mode without Supabase credentials. When Supabase env vars are present, `/login` sends magic links through Supabase Auth.
+Production workspace surfaces require Supabase credentials and an authenticated session. Missing Supabase values are setup errors, not a seeded demo fallback. `/login` sends magic links through Supabase Auth.
 
-The migration is user-scoped from day one. Every table enables RLS and uses `auth.uid()` policies so a later multi-user product does not require a schema rewrite.
+The migrations are user-scoped where data is user-owned. RLS uses `auth.uid()` policies for user state, applications, resume versions, compile artifacts, and resume selections; shared source configuration is exposed to authenticated users only through redacted source summaries.
 
 ## Deferred Work
 
-- Persist tracker actions to Supabase from the UI.
-- Store uploaded PDFs in Supabase Storage.
 - Fetch and sanitize remote page content for richer URL extraction.
-- Replace seeded demo data with authenticated queries.
 - Add analytics, job discovery, reminders, and browser extension workflows.

@@ -1,5 +1,5 @@
-import { CareerDashboard } from "../career-dashboard";
+import { redirect } from "next/navigation";
 
 export default function ResumesPage() {
-  return <CareerDashboard initialView="resumes" />;
+  redirect("/app");
 }

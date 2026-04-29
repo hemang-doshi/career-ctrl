@@ -2,6 +2,9 @@
 
 # dependencies
 /node_modules
+/.venv
+__pycache__/
+*.py[cod]
 /.pnp
 .pnp.*
 .yarn/*
@@ -9,9 +12,15 @@
 !.yarn/plugins
 !.yarn/releases
 !.yarn/versions
+.pytest_cache/
+.mcp.json
 
 # testing
 /coverage
+/playwright-report
+/test-results
+/.playwright-mcp/
+playwright.config.ts
 
 # next.js
 /.next/
@@ -44,3 +53,9 @@ next-env.d.ts
 # local code review snapshots
 CURRENT_CODE.md
 DIFF_CHANGES.md
+.code-review-graph/
+
+# local agent workflow runs
+/.agent-runs/
+/.agent-task.md
+/.codex
