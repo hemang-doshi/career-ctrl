@@ -1,0 +1,25 @@
+project_id = "career-ctrl-local"
+
+[auth]
+enabled = true
+site_url = "http://localhost:3000"
+additional_redirect_urls = ["http://localhost:3000/auth/confirm", "http://127.0.0.1:3000/auth/confirm"]
+
+[auth.email]
+enable_signup = true
+double_confirm_changes = true
+enable_confirmations = false
+otp_length = 6
+otp_expiry = 3600
+
+[auth.email.smtp]
+enabled = false
+host = "127.0.0.1"
+port = 1025
+user = ""
+pass = ""
+admin_email = "no-reply@careerctrl.local"
+sender_name = "CareerCtrl Local"
+
+[inbucket]
+enabled = true

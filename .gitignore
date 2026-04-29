@@ -2,6 +2,7 @@
 
 # dependencies
 /node_modules
+/.npm-cache
 /.pnp
 .pnp.*
 .yarn/*
@@ -44,3 +45,10 @@ next-env.d.ts
 # local code review snapshots
 CURRENT_CODE.md
 DIFF_CHANGES.md
+graphify-out/
+docs/local/
+.codex/
+.local/
+*.srl
+supabase/.branches/
+supabase/.temp/

@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { extractResumeText } from "@/lib/resume-text";
 
 export async function POST(request: Request) {
   const formData = await request.formData();
@@ -8,16 +9,12 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "file is required" }, { status: 400 });
   }
 
-  if (file.type === "text/plain") {
-    return NextResponse.json({ text: await file.text() });
-  }
-
-  if (file.type === "application/pdf") {
-    const { PDFParse } = await import("pdf-parse");
-    const parser = new PDFParse({ data: await file.arrayBuffer() });
-    const parsed = await parser.getText();
-    await parser.destroy();
-    return NextResponse.json({ text: parsed.text });
+  if (file.type === "text/plain" || file.type === "application/pdf") {
+    const text = await extractResumeText({
+      mimeType: file.type,
+      bytes: await file.arrayBuffer(),
+    });
+    return NextResponse.json({ text });
   }
 
   return NextResponse.json(
